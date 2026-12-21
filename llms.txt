@@ -1,0 +1,11 @@
+# Rosterquill
+
+> Aptech 3rd semester (HDSE-I) project; planned public release 2027-01-25. This private repository contains planning documentation until implementation and assessment are complete.
+
+- [README.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/README.md)
+- [docs/ROADMAP.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/docs/ROADMAP.md)
+- [docs/ARCHITECTURE.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/docs/ARCHITECTURE.md)
+- [docs/SECURITY-ENGINEERING.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/docs/SECURITY-ENGINEERING.md)
+- [docs/QUALITY.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/docs/QUALITY.md)
+- [docs/DESIGN.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/docs/DESIGN.md)
+- [docs/SUBMISSION.md](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/blob/main/docs/SUBMISSION.md)
