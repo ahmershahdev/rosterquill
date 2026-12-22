@@ -38,6 +38,9 @@ jobs:
       - name: SQLite integration and Chromium journeys
         shell: pwsh
         run: ./scripts/verify.ps1 -SkipBuild -Browser
+      - name: SQLite sustained load, spike and recovery
+        shell: pwsh
+        run: ./scripts/verify.ps1 -SkipBuild -Stress -Port 5086
       - name: Configured CAPTCHA and fallback verification
         shell: pwsh
         run: ./scripts/verify.ps1 -SkipBuild -Captcha -Browser -Port 5083
@@ -66,3 +69,5 @@ jobs:
           export RQ_SQL_CONNECTION="Server=127.0.0.1,14333;Database=RosterquillVerification;User Id=sa;Password=$sql_credential;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
           export Scanner__Host=127.0.0.1 Scanner__Port=3310 RQ_TEST_SCANNER=1
           pwsh -NoProfile -File scripts/verify.ps1 -SkipBuild -SqlServer
+          export RQ_SQL_CONNECTION="Server=127.0.0.1,14333;Database=RosterquillStressVerification;User Id=sa;Password=$sql_credential;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
+          pwsh -NoProfile -File scripts/verify.ps1 -SkipBuild -SqlServer -Stress -Port 5087
