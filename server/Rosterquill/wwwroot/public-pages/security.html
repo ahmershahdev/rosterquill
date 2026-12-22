@@ -1,0 +1,201 @@
+<div class="content-page wrap">
+  {{BREADCRUMBS}}
+  <header class="page-intro">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> SECURITY & DATA INTEGRITY</p>
+      <h1>Academic records deserve <em>careful protection.</em></h1>
+      <p class="page-lead">
+        Rosterquill combines account permissions, secure application sessions,
+        validated database transactions and document-scanning controls to
+        protect the integrity of institute workflows.
+      </p>
+    </div>
+    <aside class="intro-panel dark-panel">
+      <h2>Designed with layered controls</h2>
+      <ul class="panel-list">
+        <li>Role and record-level access checks</li>
+        <li>Protected cookie sessions and request forgery defenses</li>
+        <li>Bot checks and bounded request processing</li>
+        <li>Validated relational data and concurrent operations</li>
+        <li>Scanned PDF attachments and transcript verification</li>
+      </ul>
+    </aside>
+  </header>
+  <section class="content-section">
+    <div class="content-heading">
+      <h2>Access based on responsibility.</h2>
+      <p>
+        The application enforces permission checks on protected server
+        endpoints. The workspace presents the areas available to the signed-in
+        role.
+      </p>
+    </div>
+    <div class="module-index security-index">
+      <article>
+        <span class="module-icon" aria-hidden="true">↗</span>
+        <div>
+          <h3>Administrator</h3>
+          <p>
+            Institute setup, account provisioning, academic moderation, finance
+            oversight and audit history.
+          </p>
+        </div>
+      </article>
+      <article>
+        <span class="module-icon" aria-hidden="true">▦</span>
+        <div>
+          <h3>Admissions</h3>
+          <p>
+            Applications, batch admission, student records, documents and
+            enrollment administration.
+          </p>
+        </div>
+      </article>
+      <article>
+        <span class="module-icon" aria-hidden="true">✓</span>
+        <div>
+          <h3>Faculty</h3>
+          <p>
+            Assigned courses, enrollment-related attendance, assessments and
+            grade submission.
+          </p>
+        </div>
+      </article>
+      <article>
+        <span class="module-icon" aria-hidden="true">◈</span>
+        <div>
+          <h3>Student</h3>
+          <p>
+            Personal academic records, published grades, fee records, notices
+            and requests.
+          </p>
+        </div>
+      </article>
+      <article>
+        <span class="module-icon" aria-hidden="true">◎</span>
+        <div>
+          <h3>Finance</h3>
+          <p>
+            Fee structures, invoices, receipts and refunds, with relevant
+            student information.
+          </p>
+        </div>
+      </article>
+      <article>
+        <span class="module-icon" aria-hidden="true">✳</span>
+        <div>
+          <h3>Auditor</h3>
+          <p>
+            Read-only access to permitted records and audit events for
+            oversight.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="content-section split-section">
+    <div>
+      <p class="eyebrow">APPLICATION SAFEGUARDS</p>
+      <h2>Security through the application stack.</h2>
+      <p>
+        Controls are implemented at the browser, application and database layers
+        to reduce the risk of unauthorized access, invalid data and conflicting
+        operations.
+      </p>
+    </div>
+    <div class="detail-cards">
+      <article>
+        <h3>Authentication and sessions</h3>
+        <p>
+          Passwords are hashed by ASP.NET Core Identity's password hasher.
+          Sign-in attempts are rate-limited, accounts lock temporarily after
+          repeated failures, and protected sessions can be revoked.
+        </p>
+      </article>
+      <article>
+        <h3>Browser request protection</h3>
+        <p>
+          State-changing requests have antiforgery protection. The public pages
+          and workspace use a fresh Content Security Policy nonce, restrictive
+          browser headers and same-origin APIs.
+        </p>
+      </article>
+      <article>
+        <h3>Database integrity</h3>
+        <p>
+          EF Core uses parameterized queries, relational constraints, data
+          validation, optimistic record versions and serializable transactions
+          where competing records could conflict.
+        </p>
+      </article>
+      <article>
+        <h3>File and transcript integrity</h3>
+        <p>
+          PDF upload handling checks size, file structure, encryption status,
+          active content, embedded files and scanning results. A scanner outage
+          pauses document uploads. Transcript codes protect the integrity of published
+          results and support public verification.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="content-section split-section">
+    <div>
+      <p class="eyebrow">INSTITUTE OPERATIONS</p>
+      <h2>Support secure day-to-day use.</h2>
+      <p>
+        Institute administrators assign appropriate roles and manage accounts.
+        Staff should follow their institution's procedures for receiving
+        documents, changing passwords and handling academic information.
+      </p>
+    </div>
+    <div class="detail-cards">
+      <article>
+        <h3>Password guidance</h3>
+        <p>
+          New passwords must contain 12–128 characters. The workspace includes a
+          local strength estimate to help users choose longer, less predictable
+          passwords.
+        </p>
+      </article>
+      <article>
+        <h3>Private application data</h3>
+        <p>
+          Authenticated API responses and workspace HTML use no-store caching.
+          Public pages and assets are separate from student and institute
+          records.
+        </p>
+      </article>
+      <article>
+        <h3>Audit review</h3>
+        <p>
+          Administrative activity records include the account, action, relevant
+          resource and time. Authorized administrators and auditors can review
+          audit events.
+        </p>
+      </article>
+      <article>
+        <h3>Deployment configuration</h3>
+        <p>
+          Production deployments use HTTPS, a SQL Server connection supplied
+          through environment configuration, protected persistent keys and a
+          private scanning service.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="related-panel">
+    <div>
+      <h2>Understand how institute data is handled.</h2>
+      <p>
+        Review privacy information and how to raise account or record-related
+        questions.
+      </p>
+    </div>
+    <a class="related-link" href="/privacy"
+      >Privacy information <span aria-hidden="true">↗</span></a
+    ><a class="related-link" href="/help"
+      >Workspace help <span aria-hidden="true">↗</span></a
+    >
+  </section>
+</div>

@@ -1,0 +1,65 @@
+name: rosterquill
+services:
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set a strong local SQL Server password in .env}
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' >/dev/null"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    ports:
+      - '127.0.0.1:14333:1433'
+  scanner:
+    image: clamav/clamav:stable
+    volumes:
+      - clam-data:/var/lib/clamav
+    ports:
+      - '127.0.0.1:3310:3310'
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    environment:
+      MP_MAX_MESSAGES: '200'
+    ports:
+      - '127.0.0.1:8025:8025'
+      - '127.0.0.1:1025:1025'
+  app:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__Provider: SqlServer
+      Recaptcha__V3SiteKey: ${RECAPTCHA_V3_SITE_KEY:-}
+      Recaptcha__V3SecretKey: ${RECAPTCHA_V3_SECRET_KEY:-}
+      Recaptcha__V2SiteKey: ${RECAPTCHA_V2_SITE_KEY:-}
+      Recaptcha__V2SecretKey: ${RECAPTCHA_V2_SECRET_KEY:-}
+      Recaptcha__Hostname: ${RECAPTCHA_HOSTNAME:-localhost}
+      Email__Transport: Smtp
+      Email__SmtpHost: mailpit
+      Email__SmtpPort: '1025'
+      Email__InboxUrl: http://127.0.0.1:8025
+      Database__Migrate: 'true'
+      ConnectionStrings__Rosterquill: 'Server=database;Database=Rosterquill;User Id=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True;Connect Timeout=30'
+      Demo__Enabled: 'true'
+      Demo__Password: ${DEMO_PASSWORD:?Set a strong local demo password in .env}
+      Scanner__Host: scanner
+      Scanner__Port: '3310'
+      Security__KeyDirectory: /data/keys
+    ports:
+      - '127.0.0.1:5080:8080'
+    volumes:
+      - keys:/data/keys
+volumes:
+  sql-data:
+  clam-data:
+  keys:
