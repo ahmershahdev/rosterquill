@@ -27,6 +27,18 @@ It includes a twelve-page informational website and a separate authenticated Ang
 
 [Dark homepage](docs/screenshots/landing-dark.jpg) · [Dark workspace](docs/screenshots/overview-dark.jpg) · [Mobile homepage](docs/screenshots/landing-mobile.jpg) · [Mobile email verification](docs/screenshots/email-verification-mobile.jpg) · [Mobile student portal](docs/screenshots/student-mobile.jpg) · [All previews](docs/screenshots/)
 
+## Portfolio showcase
+
+The dedicated portfolio exhibit documents the real local application and its engineering decisions. Its media and writing are prepared in the portfolio repositories for publication. The links below will become available when those portfolio changes are deployed.
+
+| Resource | Material |
+| --- | --- |
+| [Project page](https://ahmershah.dev/projects/rosterquill) | Full screenshot gallery, logical ERD, architecture, technology stack and verification evidence |
+| [Narrated walkthrough (2:36)](https://ahmershah.dev/projects/rosterquill/walkthrough-720.mp4) | Nine scenes from the actual application and its technical diagrams, with [English captions](https://ahmershah.dev/projects/rosterquill/walkthrough.vtt) |
+| [Case study](https://ahmershah.dev/blogs/rosterquill-case-study-building-an-institute-management-workspace) | Nine-minute explanation of the academic scope, design, role workflows and implementation |
+| [Engineering article](https://ahmershah.dev/blogs/rosterquill-keeping-academic-records-consistent) | Eight-minute discussion of concurrency, relational integrity, verification, cache policies and security |
+| [Static portfolio mirror](https://ahmershahdev.github.io/ahmershahdev/projects/rosterquill/) | Standalone project page, screenshots, narrated video and both articles |
+
 ## Academic context
 
 Rosterquill is an independently developed project intended for the third-semester eProject in Aptech's ACCP/ADSE pathway. Aptech Pakistan's published curriculum identifies **HDSE I (Higher Diploma in Software Engineering)** as the semester following CPISM and DISM, with SQL Server, C#, Angular, TypeScript and ASP.NET Core web development as its core modules. Development began in December 2026, ahead of the intended assessment. Formal scope and submission remain subject to campus requirements.
