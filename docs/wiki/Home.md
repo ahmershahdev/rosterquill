@@ -23,6 +23,16 @@ Rosterquill is a full-stack, local-first application connecting admissions, stud
 - [Verification](Verification.md) — reproduce integration, browser and recovery checks.
 - [Academic project](Academic-Project.md) — see the semester curriculum alignment and completion audit.
 
+## Portfolio material
+
+The showcase is prepared locally for the owner's portfolio publication. Its URLs become available after those portfolio changes are deployed.
+
+- [Project page](https://ahmershah.dev/projects/rosterquill) — real screenshots, architecture, ERD and technical stack.
+- [Narrated walkthrough (2:36)](https://ahmershah.dev/projects/rosterquill/walkthrough-720.mp4) — real application screenshots and [English captions](https://ahmershah.dev/projects/rosterquill/walkthrough.vtt).
+- [Case study (9 min)](https://ahmershah.dev/blogs/rosterquill-case-study-building-an-institute-management-workspace) — product design and the development of the local academic candidate.
+- [Engineering article (8 min)](https://ahmershah.dev/blogs/rosterquill-keeping-academic-records-consistent) — relational integrity, secure account workflows and verification.
+- [Static portfolio mirror](https://ahmershahdev.github.io/ahmershahdev/projects/rosterquill/) — standalone documentation and media.
+
 **Delivery:** local browser application, private database, local Mailpit inbox and original assets. No public hosting or external email credentials are required.
 
 [Private GitHub repository](https://github.com/ahmershahdev/rosterquill) · [Project README](../../README.md)

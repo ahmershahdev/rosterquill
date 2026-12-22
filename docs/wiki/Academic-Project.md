@@ -15,4 +15,6 @@ Rosterquill is an independently developed project intended for the Aptech third-
 
 The local application uses synthetic records, original visual assets and an independently implemented stack. Development began in December 2026, ahead of the intended academic assessment on 25 January 2027. The repository is private and the application is delivered locally. The actual submission and evaluation depend on campus requirements.
 
+The dedicated [portfolio project page](https://ahmershah.dev/projects/rosterquill), [case study](https://ahmershah.dev/blogs/rosterquill-case-study-building-an-institute-management-workspace) and [engineering article](https://ahmershah.dev/blogs/rosterquill-keeping-academic-records-consistent) document the implemented project and its evidence boundaries. They are prepared for publication from the separate portfolio repository.
+
 [Home](Home.md)
