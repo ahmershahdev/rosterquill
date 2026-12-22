@@ -57,6 +57,6 @@ erDiagram
 - The Angular workspace uses client-side routes, server-verified sign-in, reusable typed resource forms and role-filtered navigation. Each mutation reloads relevant records and relation labels; protected data has no persistent frontend cache.
 
 - Keep authentication, business policies, validation, data access and presentation boundaries explicit. Model access for Institute administrator, admissions officer, faculty, student, finance officer, auditor. Verify all protected operations on the backend/rules independently of frontend UI.
-- Maintain API/schema/contracts, migrations/fixtures or Firebase rule emulator configs, deterministic sample data, offline/error behavior and documented data invariants. Demonstrate concurrency, idempotency, input validation, secure uploads and reproducible local setup.
+- Maintain API contracts, EF Core migrations, deterministic SQL Server and SQLite fixtures, error handling and documented data invariants. Demonstrate concurrency, idempotency, input validation, secure uploads and reproducible local setup.
 - Use scoped public data only at publication and no real classmates, institute records, exam grades, credentials or real payments. Use synthetic demo data and original assets.
 - Document DFD, use-cases, data dictionary, module boundaries and environment/toolchain in M1. Update diagrams and technical report in M10.

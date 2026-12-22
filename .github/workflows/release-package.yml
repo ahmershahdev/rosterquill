@@ -1,0 +1,71 @@
+name: Release package
+on:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - global.json
+      - client/**
+      - server/**
+      - scripts/verify-container.sh
+      - .github/workflows/release-package.yml
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: package-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify-container:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build and verify the runnable image
+        run: bash scripts/verify-container.sh rosterquill:pr-check "$(node -p "require('./client/package.json').version")"
+  publish-container:
+    if: github.event_name == 'push' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the reviewed release tag
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+          version=${TAG#v}
+          [[ $(node -p "require('./client/package.json').version") == "$version" ]]
+          grep -Fq "<Version>$version</Version>" server/Rosterquill/Rosterquill.csproj
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:$version" >> "$GITHUB_OUTPUT"
+      - name: Build and verify the release image
+        env:
+          IMAGE: ${{ steps.version.outputs.image }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: bash scripts/verify-container.sh "$IMAGE" "$VERSION"
+      - name: Publish the private GitHub container package
+        env:
+          IMAGE: ${{ steps.version.outputs.image }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          docker push "$IMAGE"
+          docker pull "$IMAGE"
+          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE")
+          printf '## Private release package\n\n- Image: `%s`\n- Digest: `%s`\n' "$IMAGE" "$digest" >> "$GITHUB_STEP_SUMMARY"

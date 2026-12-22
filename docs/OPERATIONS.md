@@ -2,6 +2,22 @@
 
 The repository includes a multi-stage Docker build that compiles Angular assets and publishes the ASP.NET Core host. The host serves the information pages, the workspace and its same-origin API. The current project is a local-only university/institute management demonstration using SQLite or SQL Server. Public hosting is outside the current project scope.
 
+## Private release package
+
+The versioned application image is published through the [repository's GitHub Packages](https://github.com/ahmershahdev/rosterquill/pkgs/container/rosterquill) on reviewed `v*` tags. The workflow builds the exact tagged revision, checks the package version, runs the image with isolated synthetic SQLite data, verifies the public page, workspace JavaScript, CSRF endpoint and authorization, then publishes to GitHub Container Registry. Release notes identify the image tag and content digest.
+
+To use a published version with the local SQL Server, ClamAV and Mailpit stack, start from the corresponding release source and set unique local SQL and demo credentials in `.env` (see `.env.example`). Authenticate to `ghcr.io` with a GitHub token having access to the private package, as described in the [GitHub Container Registry guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry). Keep the token outside the repository.
+
+In PowerShell:
+
+```powershell
+$env:ROSTERQUILL_IMAGE = 'ghcr.io/ahmershahdev/rosterquill:1.0.0-rc.1'
+docker compose pull app
+docker compose up -d --no-build
+```
+
+Open `http://127.0.0.1:5080` for the application and `http://127.0.0.1:8025` for the local email inbox. The Compose services bind to loopback. Use the source build command `docker compose up --build` with `ROSTERQUILL_IMAGE` unset when developing changes locally.
+
 ## Local email inbox and verification
 
 The default development runner writes email messages to `.local/mailbox`, outside the served web root. The optional `-Mailpit` switch delivers SMTP messages to a private Mailpit container on loopback. Docker Compose starts Mailpit automatically and exposes its web inbox on port 8025. No external email provider or public domain is needed.

@@ -2,7 +2,7 @@
   <img src="../../server/Rosterquill/wwwroot/favicon.svg" width="76" height="76" alt="Rosterquill open-book and quill logo">
   <h1>Rosterquill</h1>
   <p><strong>Good education. Better organized.</strong></p>
-  <p>Aptech ACCP/ADSE · Semester 3 (HDSE I) · Institute management eProject</p>
+  <p>Aptech ACCP/ADSE · Semester 3 (HDSE I) · Institute management eProject candidate</p>
 </div>
 
 Rosterquill is a full-stack, local-first application connecting admissions, student records, courses, attendance, assessments, fees and institute services. Its informational website contains twelve pages, and its secure workspace tailors navigation and operations to six institute roles.

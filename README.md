@@ -2,12 +2,13 @@
   <img src="server/Rosterquill/wwwroot/favicon.svg" width="88" height="88" alt="Rosterquill open-book and quill logo">
   <h1>Rosterquill</h1>
   <p><strong>Good education. Better organized.</strong></p>
-  <p>Institute management system · Aptech ACCP/ADSE Semester 3 FYP (HDSE I)</p>
+  <p>Institute management system · Aptech ACCP/ADSE Semester 3 (HDSE I) eProject candidate</p>
   <p>
     <a href="#screenshots">Screenshots</a> ·
     <a href="#architecture">Architecture</a> ·
     <a href="#quick-start">Local setup</a> ·
     <a href="https://github.com/ahmershahdev/rosterquill/wiki">Project wiki</a> ·
+    <a href="https://github.com/ahmershahdev/rosterquill/releases">Releases</a> ·
     <a href="docs/QUALITY.md">Verification</a>
   </p>
 </div>
@@ -28,15 +29,17 @@ It includes a twelve-page informational website and a separate authenticated Ang
 
 ## Academic context
 
-This is the third-semester final project (semester eProject) in Aptech's ACCP/ADSE pathway. Aptech Pakistan's published curriculum identifies **HDSE I (Higher Diploma in Software Engineering)** as the semester following CPISM and DISM, with SQL Server, C#, Angular, TypeScript and ASP.NET Core web development as its core modules.
+Rosterquill is an independently developed project intended for the third-semester eProject in Aptech's ACCP/ADSE pathway. Aptech Pakistan's published curriculum identifies **HDSE I (Higher Diploma in Software Engineering)** as the semester following CPISM and DISM, with SQL Server, C#, Angular, TypeScript and ASP.NET Core web development as its core modules. Development began in December 2026, ahead of the intended assessment. Formal scope and submission remain subject to campus requirements.
 
 | | |
 | --- | --- |
 | Institute | Aptech Computer Education |
 | Academic stage | ACCP/ADSE pathway · Semester 3 · HDSE I |
-| Project | Semester eProject / FYP, educational institute management |
+| Project | Semester eProject / FYP candidate, educational institute management |
 | Delivery | Local browser-based application with SQL Server and private services |
 | Assessment target | 25 January 2027, subject to campus assessment |
+
+The first private release candidate is `v1.0.0-rc.1`. Review its [release notes](https://github.com/ahmershahdev/rosterquill/releases) and [changelog](CHANGELOG.md). The versioned container package supports local execution with the existing Docker Compose services. See [package installation](docs/OPERATIONS.md#private-release-package).
 
 ## Platform capabilities
 

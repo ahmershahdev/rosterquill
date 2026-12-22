@@ -14,7 +14,7 @@ The public site now contains twelve distinct, server-rendered content pages with
 
 The design includes custom selection color, nonselectable level-one and level-two headings, thin scrollbars, reduced-motion support, visible keyboard focus, local font files, and descriptive form placeholders. Light and dark themes use a consistent green palette across all public pages, sign-in and workspace screens. The initial theme follows the browser's system preference, and explicit choices persist across page loads. The public pages remain useful without JavaScript; the transcript verification form uses the same-origin API.
 
-- Apply WCAG 2.2 AA target for public web surfaces and comprehensible accessible native flows for mobile. Use motion/3D only when purposeful with reduced-motion fallback.
+- Apply the WCAG 2.2 AA target to the information pages and responsive browser workspace, with reduced-motion support.
 - Public site pages (if included) use semantic headings, clean slugs, breadcrumbs, correct 404, canonical metadata, JSON-LD matching visible content, sitemap/robots, gzip/Brotli, scoped cache invalidation and clearly indicated offline/reconnection.
 - Provide original logo and final screenshots from actual tested build. Capture aligned 2x2 or 3x3 image grid with alt text, accurate tech stack, architecture/ERD, walkthrough and real test evidence in README and project documentation.
 - No private data in screenshots, public docs, or assessment exports.
