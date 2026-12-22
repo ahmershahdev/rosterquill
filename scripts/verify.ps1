@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([int]$Port = 5081, [switch]$SkipBuild, [switch]$Browser, [switch]$SqlServer, [switch]$Captcha, [switch]$Email, [switch]$Mailpit)
+param([int]$Port = 5081, [switch]$SkipBuild, [switch]$Browser, [switch]$SqlServer, [switch]$Captcha, [switch]$Email, [switch]$Mailpit, [switch]$Stress)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
@@ -20,6 +20,8 @@ $env:Security__KeyDirectory = Join-Path $runDir 'keys'
 $env:Security__LoginPermitLimit = '60'
 $env:Database__Migrate = 'true'
 if ($Email -and $Captcha) { throw 'Run the email and CAPTCHA verification suites separately.' }
+if ($Stress -and ($Browser -or $Captcha -or $Email)) { throw 'Run stress verification separately from browser, email and CAPTCHA suites.' }
+$env:RQ_TEST_STRESS = if ($Stress) { '1' } else { '' }
 $env:RQ_TEST_EMAIL = if ($Email) { '1' } else { '' }
 $env:RQ_TEST_MAILBOX = Join-Path $runDir 'mailbox'
 $env:Email__PickupDirectory = $env:RQ_TEST_MAILBOX
@@ -101,7 +103,8 @@ foreach ($phase in $phases) {
                 if ($LASTEXITCODE) { throw 'Browser tests failed.' }
             } finally { Pop-Location }
         } else {
-            if ($Captcha) { node --test tests/captcha.test.mjs }
+            if ($Stress) { node --test tests/stress.test.mjs }
+            elseif ($Captcha) { node --test tests/captcha.test.mjs }
             elseif ($Email) { node --test tests/email-verification.test.mjs }
             else { node --test tests/integration.test.mjs }
             if ($LASTEXITCODE) { throw "Integration tests failed. Logs: $runDir" }

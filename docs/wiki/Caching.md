@@ -17,6 +17,6 @@ Brotli and gzip are enabled for eligible static assets and public responses. The
 
 The Angular resource views request current records and relation lookups after successful mutations. The API/session generation guard rejects stale in-flight responses when identity changes, and the resource request generation prevents an earlier route request overwriting a later one.
 
-SQL Server and SQLite use scoped queries, aggregate dashboard metrics, transactional capacity checks, idempotent receipt references and optimistic row versions. Independent five- and ten-client tests exercise these paths. Recorded latencies are local development measurements and do not represent production throughput.
+SQL Server and SQLite use scoped queries, aggregate dashboard metrics, transactional capacity checks, idempotent receipt references and optimistic row versions. Independent five- and ten-client tests exercise these paths, and the sustained-load suite verifies bounded traffic, overload throttling and recovery. Recorded latencies describe the local development fixtures and workload.
 
 [Operations and cache configuration](../OPERATIONS.md) · [Verification](Verification.md) · [Home](Home.md)

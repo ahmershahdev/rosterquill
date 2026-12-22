@@ -44,9 +44,9 @@ The original ten GitHub milestone issues were broad planning tickets. This versi
 
 ## M9 — Test coverage and stress verification
 
-- [x] Verify SQLite and SQL Server API integration, Chromium/Firefox/WebKit browser journeys, local email and configured CAPTCHA, concurrency with five and ten independent clients, backup/restore and database upgrade.
+- [x] Verify SQLite and SQL Server API integration, Chromium/Firefox/WebKit browser journeys, local email and configured CAPTCHA, concurrency with five and ten independent clients, bounded sustained load, overload spike, rate-limit recovery, backup/restore and database upgrade.
 - [ ] Instrument first-party C# and TypeScript branch coverage and report measured coverage against the 100% academic target, with explicit generated/vendor exclusions and tool limits.
-- [ ] Run extended multi-role stress, spike, soak, network impairment, process restart and service-outage tests. Record resource usage, latency, errors and data invariants.
+- [ ] Run longer-duration, representative-volume load/soak, network impairment, process restart and service-outage tests. Record resource usage, latency, errors and data invariants.
 
 ## M10 — Local academic submission
 
