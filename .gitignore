@@ -4,6 +4,15 @@
 !.env.example
 *.pem
 *.key
+*.pfx
+*.p12
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.eml
 *.log
 .DS_Store
 Thumbs.db
@@ -19,6 +28,9 @@ obj/
 .vs/
 TestResults/
 dist/
+client/.angular/
+client/out-tsc/
+server/Rosterquill/wwwroot/workspace/
 build/
 .dart_tool/
 .flutter-plugins*
