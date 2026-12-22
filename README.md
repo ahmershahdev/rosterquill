@@ -28,7 +28,7 @@ It includes a twelve-page informational website and a separate authenticated Ang
 
 ## Academic context
 
-This is the third-semester final project (semester eProject) in Aptech's ACCP/ADSE pathway. Aptech Pakistan's published curriculum identifies **HDSE I (Higher Diploma in Software Engineering)** as the semester following CPISM and DISM, with SQL Server, C#, Angular, TypeScript and ASP.NET Core web development as its core modules. [Official Aptech Pakistan HDSE curriculum](https://aptech-education.com.pk/courses-hdse)
+This is the third-semester final project (semester eProject) in Aptech's ACCP/ADSE pathway. Aptech Pakistan's published curriculum identifies **HDSE I (Higher Diploma in Software Engineering)** as the semester following CPISM and DISM, with SQL Server, C#, Angular, TypeScript and ASP.NET Core web development as its core modules.
 
 | | |
 | --- | --- |
