@@ -1,0 +1,68 @@
+name: Application checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '10.0.405'
+      - name: Angular dependencies and security audit
+        working-directory: client
+        run: |
+          npm ci
+          npm audit --audit-level=moderate
+          npm run typecheck
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: ASP.NET Core and dependency audit
+        run: |
+          dotnet build server/Rosterquill/Rosterquill.csproj
+          dotnet list server/Rosterquill/Rosterquill.csproj package --vulnerable --include-transitive
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --project server/Rosterquill --no-build
+      - name: SQLite integration and Chromium journeys
+        shell: pwsh
+        run: ./scripts/verify.ps1 -SkipBuild -Browser
+      - name: Configured CAPTCHA and fallback verification
+        shell: pwsh
+        run: ./scripts/verify.ps1 -SkipBuild -Captcha -Browser -Port 5083
+      - name: Local email ownership, single use and expiry verification
+        shell: pwsh
+        run: ./scripts/verify.ps1 -SkipBuild -Email -Browser -Port 5084
+      - name: SQL Server and ClamAV integrity verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          sql_password="Rq!$(openssl rand -hex 24)"
+          echo "::add-mask::$sql_password"
+          docker run -d --name rq-ci-sql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e "MSSQL_SA_PASSWORD=$sql_password" -p 127.0.0.1:14333:1433 mcr.microsoft.com/mssql/server:2022-latest
+          docker run -d --name rq-ci-scan -p 127.0.0.1:3310:3310 clamav/clamav:stable
+          trap 'docker rm -f rq-ci-sql rq-ci-scan >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 90); do
+            if docker exec rq-ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$sql_password" -C -Q 'SELECT 1' >/dev/null 2>&1; then break; fi
+            if [[ "$attempt" == 90 ]]; then exit 1; fi
+            sleep 2
+          done
+          for attempt in $(seq 1 120); do
+            if [[ "$(docker inspect --format '{{.State.Health.Status}}' rq-ci-scan)" == healthy ]]; then break; fi
+            if [[ "$attempt" == 120 ]]; then exit 1; fi
+            sleep 2
+          done
+          export RQ_SQL_CONNECTION="Server=127.0.0.1,14333;Database=RosterquillVerification;User Id=sa;Password=$sql_password;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
+          export Scanner__Host=127.0.0.1 Scanner__Port=3310 RQ_TEST_SCANNER=1
+          pwsh -NoProfile -File scripts/verify.ps1 -SkipBuild -SqlServer
