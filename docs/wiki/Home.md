@@ -1,16 +1,28 @@
-# Rosterquill — Aptech 3rd Semester (HDSE-I)
+<div align="center">
+  <img src="../../server/Rosterquill/wwwroot/favicon.svg" width="76" height="76" alt="Rosterquill open-book and quill logo">
+  <h1>Rosterquill</h1>
+  <p><strong>Good education. Better organized.</strong></p>
+  <p>Aptech ACCP/ADSE · Semester 3 (HDSE I) · Institute management eProject</p>
+</div>
 
-**Planned public release:** 2027-01-25.
+Rosterquill is a full-stack, local-first application connecting admissions, student records, courses, attendance, assessments, fees and institute services. Its informational website contains twelve pages, and its secure workspace tailors navigation and operations to six institute roles.
 
-Admissions, students, courses, attendance, examination results, fee billing and institute operations.
+| Public website | Email verification |
+| :---: | :---: |
+| <img src="../screenshots/landing.jpg" width="500" alt="Rosterquill public homepage"> | <img src="../screenshots/email-verification.jpg" width="500" alt="Local email verification form"> |
+| **Administrator dashboard** | **Student records** |
+| <img src="../screenshots/overview.jpg" width="500" alt="Administrator overview"> | <img src="../screenshots/students.jpg" width="500" alt="Student directory"> |
 
-- [[Roadmap]]
-- [[Architecture]]
-- [[Design]]
-- [[Security]]
-- [[Quality]]
-- [[Submission]]
+## Explore the documentation
 
-[Repository](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill) · [Milestones](https://github.com/ahmershahdev/aptech-dism-semester-3-rosterquill/milestones)
+- [Getting started](Getting-Started.md) — run the local project and sign in.
+- [Architecture](Architecture.md) — inspect the stack, components and database relationships.
+- [Workflows](Workflows.md) — understand institute functions, roles and data integrity.
+- [Security](Security.md) — review the safeguards on identities, records and documents.
+- [Caching and performance](Caching.md) — understand response caching and compression.
+- [Verification](Verification.md) — reproduce integration, browser and recovery checks.
+- [Academic project](Academic-Project.md) — see the semester curriculum alignment and completion audit.
 
-Private academic project until publication.
+**Delivery:** local browser application, private database, local Mailpit inbox and original assets. No public hosting or external email credentials are required.
+
+[Private GitHub repository](https://github.com/ahmershahdev/rosterquill) · [Project README](../../README.md)
