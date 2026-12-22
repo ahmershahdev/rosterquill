@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, OnInit, signal } from "@angular/core";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { Api, Lookup, Lookups, Session, message } from "./api";
@@ -135,7 +135,7 @@ interface Transcript {
     }
   `,
 })
-export class Transcripts {
+export class Transcripts implements OnInit {
   private api = inject(Api);
   private session = inject(Session);
   private route = inject(ActivatedRoute);
@@ -149,9 +149,9 @@ export class Transcripts {
   loading = signal(false);
   error = signal("");
   copied = signal(false);
-  constructor() {
-    if (this.allowed) void this.load();
+  ngOnInit() {
     this.student.valueChanges.subscribe(() => this.result.set(null));
+    if (this.allowed) void this.load();
   }
   async load() {
     try {

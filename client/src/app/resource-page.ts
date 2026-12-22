@@ -636,7 +636,7 @@ export class ResourcePage {
       (key.endsWith("At") && String(value).includes("T"))
     ) {
       const date = new Date(String(value));
-      if (!isNaN(date.getTime()))
+      if (!Number.isNaN(date.getTime()))
         return new Intl.DateTimeFormat("en-GB", {
           day: "numeric",
           month: "short",

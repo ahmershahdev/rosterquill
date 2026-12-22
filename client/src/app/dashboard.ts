@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, OnInit, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { Api, Session, message } from "./api";
 import { Icon } from "./icon";
@@ -240,7 +240,7 @@ const actions: Record<Role, { label: string; route: string }> = {
     }
   `,
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
   private api = inject(Api);
   private session = inject(Session);
   data = signal<DashboardData | null>(null);
@@ -254,7 +254,7 @@ export class Dashboard {
       : new Date().getHours() < 18
         ? "afternoon"
         : "evening";
-  constructor() {
+  ngOnInit() {
     void this.load();
   }
   async load() {
