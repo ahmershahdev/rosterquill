@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "rosterquill": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [],
+            "styles": ["src/styles.css"],
+            "baseHref": "/workspace/",
+            "outputPath": {"base": "../server/Rosterquill/wwwroot/workspace", "browser": ""}
+          },
+          "configurations": {
+            "production": {"optimization": {"scripts": true, "styles": {"minify": true, "inlineCritical": false}, "fonts": false}, "outputHashing": "all", "budgets": [{"type": "initial", "maximumWarning": "800kb", "maximumError": "1mb"}]},
+            "development": {"optimization": false, "sourceMap": true}
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {"builder": "@angular/build:dev-server", "configurations": {"development": {"buildTarget": "rosterquill:build:development"}}, "defaultConfiguration": "development"}
+      }
+    }
+  }
+}
