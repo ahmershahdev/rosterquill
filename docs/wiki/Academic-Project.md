@@ -1,6 +1,6 @@
 # Academic project
 
-Rosterquill is the Aptech third-semester final project (FYP / semester eProject), aligned with the **HDSE I** stage of the ACCP/ADSE pathway. In Aptech Pakistan's published HDSE curriculum, the DISM stage precedes HDSE I. HDSE I teaches the .NET web application stack with SQL Server, C#, Angular and TypeScript. [Official curriculum](https://aptech-education.com.pk/courses-hdse)
+Rosterquill is an independently developed project intended for the Aptech third-semester eProject (FYP), aligned with the **HDSE I** stage of the ACCP/ADSE pathway. In Aptech Pakistan's published HDSE curriculum, the DISM stage precedes HDSE I. HDSE I teaches the .NET web application stack with SQL Server, C#, Angular and TypeScript. [Official curriculum](https://aptech-education.com.pk/courses-hdse)
 
 ## Academic deliverables
 
@@ -13,6 +13,6 @@ Rosterquill is the Aptech third-semester final project (FYP / semester eProject)
 | Testing and validation | [Verification](Verification.md) |
 | Checklist and remaining academic gates | [Roadmap](../ROADMAP.md), [Completion audit](../COMPLETION.md), [Submission](../SUBMISSION.md) |
 
-The local application uses synthetic records, original visual assets and an independently implemented stack. Academic target date is 25 January 2027. The repository is private and the application is delivered locally; assessment and any repository visibility change remain subject to faculty/owner approval.
+The local application uses synthetic records, original visual assets and an independently implemented stack. Development began in December 2026, ahead of the intended academic assessment on 25 January 2027. The repository is private and the application is delivered locally. The actual submission and evaluation depend on campus requirements.
 
 [Home](Home.md)

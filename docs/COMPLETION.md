@@ -2,7 +2,7 @@
 
 Audit date: 22 December 2026. Scope: the local-only Rosterquill semester demonstration, the checked-in roadmap and submission checklist, and the requested website/workspace features. Public hosting is excluded from the current scope.
 
-Rosterquill has a working public website and institute/university management web application. It includes twelve public pages, six secure workspace roles, and the main academic, student, finance and service workflows. The complete roadmap has additional academic, security and release gates.
+Rosterquill has a working informational website and institute/university management web application. It includes twelve public pages, six secure workspace roles, and the main academic, student, finance and service workflows. The private `v1.0.0-rc.1` candidate supports local demonstration. The complete roadmap records additional academic, security and acceptance gates.
 
 | Milestone | Status | Evidence and remaining criteria |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Rosterquill has a working public website and institute/university management web
 | M5 — Results and services | Implemented | Assessment schedules, grade moderation, published transcript verification and student requests/response/notices, with role and integrity checks. |
 | M6 — Finance and administration | Partial | Fee structures, invoice discounts, sandbox receipts/refunds, balances, dashboards, CSV and audit implemented. Dedicated scholarship workflow, reconciliation report, workload views and formal multi-stage approvals remain. |
 | M7 — Engineering | Partial | SQL Server migrations, foreign keys, uniqueness, parameterized EF Core queries, concurrency, Angular typed UI, backend policies and API tests implemented. Complete SQL report performance benchmarks remain. |
-| M8 — Design, security and reliability | Partial | Original branding and solo campus imagery, public/workspace themes, responsive layout, purposeful navigation, SEO, cache policies, CSRF/CSP, file security and dependency audits implemented. Full formal accessibility/ASVS review, container/secret scanning and service recovery evidence remain. |
+| M8 — Design, security and reliability | Partial | Original branding and solo campus imagery, public/workspace themes, responsive layout, purposeful navigation, SEO, cache policies, CSRF/CSP, file security, dependency audits, Git history secret scanning and SonarCloud quality gate verified. Formal accessibility/ASVS review, full container vulnerability audit and service recovery evidence remain. |
 | M9 — Test coverage and stress | Partial | API suites for SQLite and SQL Server, six browser journeys tested in Chromium, Firefox and WebKit, five and ten independent clients, concurrent integrity scenarios, checksum-verified SQL Server backup/restore and legacy SQLite upgrade are verified. Instrumented 100% first-party branch coverage, formal physical-device certification, long-duration stress/spike/soak and full service-outage exercises remain. |
 | M10 — Local submission | Partial | Original logo, screenshots, documentation, source, setup and a local SQL Server demo with a private email inbox are ready for review. Faculty assessment, campus-format report and presentation, and remaining test gates remain. Public hosting is outside the current scope. |
 
