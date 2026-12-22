@@ -63,6 +63,27 @@ Each client signed in separately and issued a dashboard request followed by an a
 | SQL Server | 5 | 5/5 | 471.4 ms | 739.6 ms |
 | SQL Server | 10 | 10/10 | 1018.8 ms | 1111.5 ms |
 
+### Sustained load, overload spike and recovery
+
+The isolated stress suite exercised ten independent authenticated sessions across the six synthetic roles. It ran twelve seconds of five-client traffic, eighteen seconds of ten-client traffic, and sixty seconds of ten-client sustained traffic at a two-second per-client request cadence. Each request targeted the dashboard or authenticated identity endpoint. It then issued four waves of forty concurrent dashboard requests and verified public-page availability and recovery of an independent authenticated session.
+
+| Provider | Phase | HTTP 200 | HTTP 429 | p50 ms | p95 ms | p99 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| SQLite | Five clients | 30 | 0 | 35.80 | 540.86 | 543.98 |
+| SQLite | Ten-client ramp | 90 | 0 | 53.79 | 145.36 | 158.98 |
+| SQLite | Sixty-second sustained | 300 | 0 | 43.02 | 219.23 | 253.52 |
+| SQLite | Forty-concurrent spike | 120 | 40 | 105.31 | 179.69 | 189.21 |
+| SQL Server | Five clients | 30 | 0 | 272.48 | 1113.85 | 1203.74 |
+| SQL Server | Ten-client ramp | 90 | 0 | 163.13 | 364.06 | 439.83 |
+| SQL Server | Sixty-second sustained | 300 | 0 | 198.89 | 1253.47 | 1975.81 |
+| SQL Server | Forty-concurrent spike | 122 | 38 | 338.57 | 1007.91 | 1186.70 |
+
+Both databases served all 420 paced requests successfully. Overload produced controlled HTTP 429 responses with `Retry-After` and no unexpected responses. Public pages remained available and an independent authenticated request succeeded immediately after each spike (6.25 ms on SQLite and 180.96 ms on SQL Server). Spike percentiles include both successful and deliberately throttled responses.
+
+An initial SQL Server run executed alongside the SQLite stress suite reached a 15-second client timeout during the ramp. The test harness was adjusted to avoid catch-up bursts after a slow response, and separate reruns of both providers passed. The measured results above come from those separate runs. Extended high-volume load, longer soak, and formal capacity targets remain part of the academic verification plan.
+
+Run `./scripts/verify.ps1 -Stress -Port 5086` for SQLite and add `-SqlServer` with a dedicated empty SQL Server verification database for SQL Server. Both modes are included in the repository application-check workflow.
+
 During development, the browser suite identified an overflowing visually-hidden table header on mobile. The header was replaced with an accessible column label and the table's scroll container was positioned correctly. The first SQL Server race run exposed EF Core's nested deadlock exception, which was mapped to HTTP 409 without replaying transactions. The visual review improved dark-mode link contrast and form borders.
 
 Reproduce results with `scripts/verify.ps1`; `-Browser` includes Chromium and `-SqlServer` uses a dedicated SQL Server connection. ClamAV testing is enabled with `RQ_TEST_SCANNER=1`, `Scanner__Host` and `Scanner__Port`. The verification script retains isolated test logs in the ignored `.local/verification/` directory. The README screenshots were captured from the actual browser build using synthetic records.

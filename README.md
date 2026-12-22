@@ -193,9 +193,10 @@ The portable runner writes verification messages as private `.eml` files in `.lo
 .\scripts\verify.ps1 -Browser
 .\scripts\verify.ps1 -Captcha -Browser -Port 5083
 .\scripts\verify.ps1 -Email -Browser -Port 5084
+.\scripts\verify.ps1 -Stress -Port 5086
 ```
 
-Install Chromium with `npm run browser:install` inside `client` before browser testing. Use `-SqlServer` with an isolated SQL Server connection and `-Mailpit` for local SMTP delivery tests. The security fixtures use synthetic credentials and a loopback CAPTCHA provider.
+Install Chromium with `npm run browser:install` inside `client` before browser testing. Use `-SqlServer` with an isolated SQL Server connection for API integration or stress verification and `-Mailpit` for local SMTP delivery tests. The stress suite checks paced load, a sustained phase, overload throttling and recovery on a separate loopback fixture. The security fixtures use synthetic credentials and a loopback CAPTCHA provider.
 
 | Latest recorded verification | Result |
 | --- | --- |
@@ -205,6 +206,8 @@ Install Chromium with `npm run browser:install` inside `client` before browser t
 | Email challenge suite | 2/2 API cases and 1/1 local SMTP browser journey passed |
 | CAPTCHA security fixture | 2/2 API cases and 1/1 configured browser journey passed |
 | Concurrent clients | 5/5 and 10/10 successful in both database providers |
+| Sustained load and spike | 420 successful paced requests per provider, 160-request spikes with HTTP 200/429, and successful recovery |
+| Docker release smoke | Private container image built, booted, checked and pulled successfully |
 | Local backup and upgrade | SQL Server backup/restore and legacy SQLite migration verified |
 | HTTP cache negotiation | gzip, Brotli, immutable assets, matching fingerprint and conditional 304 verified |
 
@@ -215,7 +218,7 @@ See [verification results](docs/QUALITY.md) and [completion audit](docs/COMPLETI
 ```text
 client/                   Angular workspace, browser journeys and styles
 server/Rosterquill/       C# API, domain policies, database migrations and public website
-tests/                    Integration, concurrency, CAPTCHA and email fixtures
+tests/                    Integration, stress, concurrency, CAPTCHA and email fixtures
 docs/                     Requirements, engineering guides and actual screenshots
 docs/wiki/                PR-reviewed wiki pages and navigation
 scripts/                  Local startup, verification and wiki synchronization
