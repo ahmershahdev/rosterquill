@@ -30,7 +30,8 @@ docker run --detach --name "$container" --publish 127.0.0.1::8080 \
 trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
 
 address=$(docker port "$container" 8080/tcp)
-base="http://$address"
+[[ $address =~ ^127\.0\.0\.1:([0-9]+)$ ]]
+base="http://127.0.0.1:${BASH_REMATCH[1]}"
 ready=false
 for attempt in $(seq 1 60); do
   if curl --fail --silent --max-time 2 "$base/" >/dev/null; then
