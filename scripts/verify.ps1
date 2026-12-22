@@ -62,46 +62,53 @@ if ($SqlServer) {
 if (-not $SkipBuild) {
     Push-Location client
     try {
-        if (-not (Test-Path node_modules/@angular/cli)) { & $npm ci; if ($LASTEXITCODE) { throw 'npm ci failed.' } }
+        if (-not (Test-Path node_modules/@angular/cli)) { & $npm ci --ignore-scripts; if ($LASTEXITCODE) { throw 'npm ci failed.' } }
         & $npm run build; if ($LASTEXITCODE) { throw 'Angular build failed.' }
     } finally { Pop-Location }
     & $dotnetPath build server/Rosterquill/Rosterquill.csproj --nologo
     if ($LASTEXITCODE) { throw '.NET build failed.' }
 }
 $server = Join-Path $root 'server/Rosterquill'
-$arguments = @{FilePath=$dotnetPath;ArgumentList='"' + (Join-Path $server 'bin/Debug/net10.0/Rosterquill.dll') + '"';WorkingDirectory=$server;PassThru=$true;RedirectStandardOutput=(Join-Path $runDir 'server.log');RedirectStandardError=(Join-Path $runDir 'server-error.log')}
+$arguments = @{FilePath=$dotnetPath;ArgumentList='"' + (Join-Path $server 'bin/Debug/net10.0/Rosterquill.dll') + '"';WorkingDirectory=$server;PassThru=$true}
 if (-not ($IsLinux -or $IsMacOS)) { $arguments.WindowStyle = 'Hidden' }
-$provider = $null
-$process = $null
-try {
-    if ($Captcha) {
-        $providerArgs = @{FilePath=(Get-Command node).Source;ArgumentList='tests/captcha-provider.mjs';WorkingDirectory=$root;PassThru=$true;RedirectStandardOutput=(Join-Path $runDir 'captcha.log');RedirectStandardError=(Join-Path $runDir 'captcha-error.log')}
-        if (-not ($IsLinux -or $IsMacOS)) { $providerArgs.WindowStyle = 'Hidden' }
-        $provider = Start-Process @providerArgs
+# Restart the host between suites so independent journeys receive a fresh rate-limit window.
+$phases = if ($Browser) { 'browser', 'api' } else { 'api' }
+foreach ($phase in $phases) {
+    $provider = $null
+    $process = $null
+    $arguments.RedirectStandardOutput = Join-Path $runDir "$phase-server.log"
+    $arguments.RedirectStandardError = Join-Path $runDir "$phase-server-error.log"
+    try {
+        if ($Captcha) {
+            $providerArgs = @{FilePath=(Get-Command node).Source;ArgumentList='tests/captcha-provider.mjs';WorkingDirectory=$root;PassThru=$true;RedirectStandardOutput=(Join-Path $runDir "$phase-captcha.log");RedirectStandardError=(Join-Path $runDir "$phase-captcha-error.log")}
+            if (-not ($IsLinux -or $IsMacOS)) { $providerArgs.WindowStyle = 'Hidden' }
+            $provider = Start-Process @providerArgs
+        }
+        $process = Start-Process @arguments
+        $ready = $false
+        for ($attempt = 0; $attempt -lt 90; $attempt++) {
+            if ($process.HasExited) { throw "Server exited. See $runDir/$phase-server.log and $phase-server-error.log" }
+            try { $response = Invoke-WebRequest -Uri $env:RQ_TEST_URL -UseBasicParsing -TimeoutSec 2; if ($response.StatusCode -eq 200) { $ready = $true; break } } catch { }
+            Start-Sleep -Seconds 1
+        }
+        if (-not $ready) { throw 'Verification server failed to become ready.' }
+        if ($phase -eq 'browser') {
+            Push-Location client
+            try {
+                if ($Captcha) { & $npm run test:e2e -- --grep 'configured CAPTCHA' }
+                elseif ($Email) { & $npm run test:e2e -- --grep 'local email verification' }
+                else { & $npm run test:e2e }
+                if ($LASTEXITCODE) { throw 'Browser tests failed.' }
+            } finally { Pop-Location }
+        } else {
+            if ($Captcha) { node --test tests/captcha.test.mjs }
+            elseif ($Email) { node --test tests/email-verification.test.mjs }
+            else { node --test tests/integration.test.mjs }
+            if ($LASTEXITCODE) { throw "Integration tests failed. Logs: $runDir" }
+        }
+    } finally {
+        if ($process -and -not $process.HasExited) { Stop-Process -Id $process.Id; $process.WaitForExit() }
+        if ($provider -and -not $provider.HasExited) { Stop-Process -Id $provider.Id; $provider.WaitForExit() }
     }
-    $process = Start-Process @arguments
-    $ready = $false
-    for ($attempt = 0; $attempt -lt 90; $attempt++) {
-        if ($process.HasExited) { throw "Server exited. See $runDir/server.log and server-error.log" }
-        try { $response = Invoke-WebRequest -Uri $env:RQ_TEST_URL -UseBasicParsing -TimeoutSec 2; if ($response.StatusCode -eq 200) { $ready = $true; break } } catch { }
-        Start-Sleep -Seconds 1
-    }
-    if (-not $ready) { throw 'Verification server failed to become ready.' }
-    if ($Browser) {
-        Push-Location client
-        try {
-            if ($Captcha) { & $npm run test:e2e -- --grep 'configured CAPTCHA' }
-            elseif ($Email) { & $npm run test:e2e -- --grep 'local email verification' }
-            else { & $npm run test:e2e }
-            if ($LASTEXITCODE) { throw 'Browser tests failed.' }
-        } finally { Pop-Location }
-    }
-    if ($Captcha) { node --test tests/captcha.test.mjs }
-    elseif ($Email) { node --test tests/email-verification.test.mjs }
-    else { node --test tests/integration.test.mjs }
-    if ($LASTEXITCODE) { throw "Integration tests failed. Logs: $runDir" }
-    Write-Host "Verification passed. Logs and isolated fixtures: $runDir"
-} finally {
-    if ($process -and -not $process.HasExited) { Stop-Process -Id $process.Id }
-    if ($provider -and -not $provider.HasExited) { Stop-Process -Id $provider.Id }
 }
+Write-Host "Verification passed. Logs and isolated fixtures: $runDir"

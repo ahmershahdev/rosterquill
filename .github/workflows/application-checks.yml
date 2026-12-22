@@ -24,11 +24,11 @@ jobs:
       - name: Angular dependencies and security audit
         working-directory: client
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm audit --audit-level=moderate
           npm run typecheck
           npm run build
-          npx playwright install --with-deps chromium
+          npm run browser:install -- --with-deps
       - name: ASP.NET Core and dependency audit
         run: |
           dotnet build server/Rosterquill/Rosterquill.csproj
@@ -48,13 +48,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sql_password="Rq!$(openssl rand -hex 24)"
-          echo "::add-mask::$sql_password"
-          docker run -d --name rq-ci-sql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e "MSSQL_SA_PASSWORD=$sql_password" -p 127.0.0.1:14333:1433 mcr.microsoft.com/mssql/server:2022-latest
+          sql_credential="Rq!$(openssl rand -hex 24)"
+          echo "::add-mask::$sql_credential"
+          docker run -d --name rq-ci-sql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e "MSSQL_SA_PASSWORD=$sql_credential" -p 127.0.0.1:14333:1433 mcr.microsoft.com/mssql/server:2022-latest
           docker run -d --name rq-ci-scan -p 127.0.0.1:3310:3310 clamav/clamav:stable
           trap 'docker rm -f rq-ci-sql rq-ci-scan >/dev/null 2>&1 || true' EXIT
           for attempt in $(seq 1 90); do
-            if docker exec rq-ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$sql_password" -C -Q 'SELECT 1' >/dev/null 2>&1; then break; fi
+            if docker exec rq-ci-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$sql_credential" -C -Q 'SELECT 1' >/dev/null 2>&1; then break; fi
             if [[ "$attempt" == 90 ]]; then exit 1; fi
             sleep 2
           done
@@ -63,6 +63,6 @@ jobs:
             if [[ "$attempt" == 120 ]]; then exit 1; fi
             sleep 2
           done
-          export RQ_SQL_CONNECTION="Server=127.0.0.1,14333;Database=RosterquillVerification;User Id=sa;Password=$sql_password;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
+          export RQ_SQL_CONNECTION="Server=127.0.0.1,14333;Database=RosterquillVerification;User Id=sa;Password=$sql_credential;Encrypt=True;TrustServerCertificate=True;Connect Timeout=30"
           export Scanner__Host=127.0.0.1 Scanner__Port=3310 RQ_TEST_SCANNER=1
           pwsh -NoProfile -File scripts/verify.ps1 -SkipBuild -SqlServer

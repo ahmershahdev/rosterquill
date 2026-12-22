@@ -192,7 +192,7 @@ The portable runner writes verification messages as private `.eml` files in `.lo
 .\scripts\verify.ps1 -Email -Browser -Port 5084
 ```
 
-Install Chromium with `npx playwright install chromium` inside `client` before browser testing. Use `-SqlServer` with an isolated SQL Server connection and `-Mailpit` for local SMTP delivery tests. The security fixtures use synthetic credentials and a loopback CAPTCHA provider.
+Install Chromium with `npm run browser:install` inside `client` before browser testing. Use `-SqlServer` with an isolated SQL Server connection and `-Mailpit` for local SMTP delivery tests. The security fixtures use synthetic credentials and a loopback CAPTCHA provider.
 
 | Latest recorded verification | Result |
 | --- | --- |

@@ -48,7 +48,7 @@ if ($SqlServer) {
 if (-not $SkipBuild) {
     Push-Location (Join-Path $root 'client')
     try {
-        if (-not (Test-Path 'node_modules/@angular/cli')) { npm.cmd ci; if ($LASTEXITCODE) { throw 'Dependency installation failed.' } }
+        if (-not (Test-Path 'node_modules/@angular/cli')) { npm.cmd ci --ignore-scripts; if ($LASTEXITCODE) { throw 'Dependency installation failed.' } }
         npm.cmd run build
         if ($LASTEXITCODE) { throw 'Angular build failed.' }
     } finally { Pop-Location }

@@ -6,6 +6,7 @@
     "build": "ng build",
     "start": "ng serve --proxy-config proxy.conf.json",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "browser:install": "playwright install chromium",
     "test:e2e": "playwright test"
   },
   "dependencies": {

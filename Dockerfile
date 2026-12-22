@@ -1,7 +1,7 @@
 FROM node:22-alpine AS frontend
 WORKDIR /build/client
 COPY client/package*.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY client/ ./
 RUN npm run build
 

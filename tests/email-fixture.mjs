@@ -4,7 +4,7 @@ import { join } from "node:path";
 const pause = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 // Only used by local verification tests. The application never exposes a code through its API.
-export async function readVerificationCode(email, previous = null) {
+export async function readVerificationCode(email, previous = "") {
   for (let attempt = 0; attempt < 40; attempt++) {
     const inbox = process.env.RQ_TEST_EMAIL_INBOX;
     if (inbox) {
@@ -27,7 +27,7 @@ export async function readVerificationCode(email, previous = null) {
       files.sort((a, b) => b.modified - a.modified);
       for (const { file } of files) {
         const message = await readFile(file, "utf8");
-        const recipient = message.match(/^To:\s*(.+)$/mi)?.[1];
+        const recipient = message.split(/\r?\n/).find(line => line.toLowerCase().startsWith("to:"))?.slice(3).trim();
         if (!recipient?.toLowerCase().includes(email.toLowerCase())) continue;
         const code = message.match(/Verification code:\s*(\d{6})/)?.[1];
         if (code && code !== previous) return code;
