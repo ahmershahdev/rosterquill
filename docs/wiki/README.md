@@ -13,7 +13,7 @@ PR-reviewed documentation for the local Aptech HDSE I semester eProject. Start w
 | [Verification](Verification.md) | Automated tests, local SMTP, concurrency and recovery |
 | [Academic project](Academic-Project.md) | HDSE I curriculum alignment, submission and completion evidence |
 
-The wiki source is maintained inside the private repository so every content change goes through a pull request. If the native [GitHub Wiki](https://github.com/ahmershahdev/rosterquill/wiki) becomes available, initialize its Home page and run the publication script from an up-to-date, clean `main` branch after source review.
+The private [GitHub Wiki](https://github.com/ahmershahdev/rosterquill/wiki) contains the published pages. The source is maintained inside the repository so every content change goes through a pull request. After a wiki change is merged, run the publication script from an up-to-date, clean `main` branch.
 
 ```powershell
 .\scripts\publish-wiki.ps1

@@ -7,7 +7,7 @@
     <a href="#screenshots">Screenshots</a> ·
     <a href="#architecture">Architecture</a> ·
     <a href="#quick-start">Local setup</a> ·
-    <a href="docs/wiki/README.md">Project wiki</a> ·
+    <a href="https://github.com/ahmershahdev/rosterquill/wiki">Project wiki</a> ·
     <a href="docs/QUALITY.md">Verification</a>
   </p>
 </div>
@@ -221,7 +221,8 @@ scripts/                  Local startup, verification and wiki synchronization
 
 | Documentation | Contents |
 | --- | --- |
-| [Project wiki](docs/wiki/README.md) | Guided local setup, feature map, architecture, security and assessment evidence |
+| [GitHub Wiki](https://github.com/ahmershahdev/rosterquill/wiki) | Guided local setup, feature map, architecture, security and assessment evidence |
+| [Wiki source](docs/wiki/README.md) | Versioned pages and publication instructions, reviewed through pull requests |
 | [Requirements](docs/REQUIREMENTS.md) | SRS, DFD, use cases, sequences and logical data dictionary |
 | [Local operations](docs/OPERATIONS.md) | Configuration, private email, scanning, caching and database recovery |
 | [Security engineering](docs/SECURITY-ENGINEERING.md) | Trust boundaries, request limits, CAPTCHA, email verification and record integrity |
