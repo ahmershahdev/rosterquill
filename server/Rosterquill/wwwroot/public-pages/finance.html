@@ -1,0 +1,181 @@
+<div class="content-page wrap">
+  {{BREADCRUMBS}}
+  <header class="page-intro">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> INSTITUTE FINANCE</p>
+      <h1>Keep fee records <em>in balance.</em></h1>
+      <p class="page-lead">
+        Organize program fee structures, issue student invoices, apply
+        discounts, record sandbox receipts and refunds, and understand
+        outstanding balances from the finance workspace.
+      </p>
+    </div>
+    <aside class="intro-panel dark-panel">
+      <h2>Invoice balance example</h2>
+      <dl class="financial-summary">
+        <div>
+          <dt>Fee structure</dt>
+          <dd>PKR 25,000</dd>
+        </div>
+        <div>
+          <dt>Discount</dt>
+          <dd>− PKR 2,000</dd>
+        </div>
+        <div>
+          <dt>Invoice amount</dt>
+          <dd>PKR 23,000</dd>
+        </div>
+        <div>
+          <dt>Recorded payment</dt>
+          <dd>− PKR 10,000</dd>
+        </div>
+        <div class="balance">
+          <dt>Outstanding balance</dt>
+          <dd>PKR 13,000</dd>
+        </div>
+      </dl>
+      <p class="small-copy">
+        Illustrative accounting records in a sandbox workflow.
+      </p>
+    </aside>
+  </header>
+  <section class="content-section">
+    <div class="content-heading">
+      <h2>From fee structure to reconciled balance.</h2>
+      <p>
+        Authorized administrators and finance officers manage the underlying
+        accounting records.
+      </p>
+    </div>
+    <ol class="workflow-list">
+      <li>
+        <h3>Define fee structures</h3>
+        <p>
+          Associate a fee structure with an academic program and specify its
+          description and amount. Use the structure when issuing a corresponding
+          student invoice.
+        </p>
+      </li>
+      <li>
+        <h3>Issue an invoice</h3>
+        <p>
+          Choose the student, fee structure, due date and applicable discount.
+          The server calculates the invoice amount and checks the validity of
+          the related records and monetary values.
+        </p>
+      </li>
+      <li>
+        <h3>Record a receipt</h3>
+        <p>
+          Record a sandbox payment against an invoice using a unique receipt
+          reference. The payment updates the invoice balance within a database
+          transaction.
+        </p>
+      </li>
+      <li>
+        <h3>Review balances and refunds</h3>
+        <p>
+          Monitor open and settled invoices. Record permitted refunds against
+          existing payments, respecting the amount already paid and preserving
+          receipt history.
+        </p>
+      </li>
+    </ol>
+  </section>
+  <section class="content-section split-section">
+    <div>
+      <p class="eyebrow">FINANCIAL INTEGRITY</p>
+      <h2>Keep every amount accountable.</h2>
+      <p>
+        Connected invoice and receipt records help finance teams understand what
+        was charged, what was recorded as paid and what remains outstanding.
+      </p>
+    </div>
+    <div class="detail-cards">
+      <article>
+        <h3>Server-calculated totals</h3>
+        <p>
+          Invoice amounts are derived from fee structures and permitted
+          discounts. The application uses decimal monetary values and validation
+          for amount boundaries.
+        </p>
+      </article>
+      <article>
+        <h3>Safe receipt retries</h3>
+        <p>
+          Payment references are unique. A matching retry returns the existing
+          receipt, helping prevent a repeated submission from applying the same
+          amount twice.
+        </p>
+      </article>
+      <article>
+        <h3>Refund boundaries</h3>
+        <p>
+          Refunds are recorded as receipt transactions. They are validated
+          against the corresponding invoice's recorded paid amount and update
+          its outstanding balance.
+        </p>
+      </article>
+      <article>
+        <h3>Authorized views</h3>
+        <p>
+          Finance staff and administrators see invoices, receipts and finance
+          summaries. Students can review their personal fee information, with
+          auditors accessing permitted records.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="example-panel">
+    <div>
+      <p class="eyebrow">SANDBOX RECORD</p>
+      <h2>A transparent payment history.</h2>
+      <p>
+        In this example, a PKR 23,000 invoice has a PKR 10,000 payment and a
+        later PKR 2,000 refund. The net paid amount is PKR 8,000, leaving PKR
+        15,000 outstanding.
+      </p>
+    </div>
+    <div class="example-table-wrap">
+      <table class="example-table">
+        <caption>
+          Example receipt history
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Transaction</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Payment</td>
+            <td>PKR 10,000</td>
+          </tr>
+          <tr>
+            <td>Refund</td>
+            <td>− PKR 2,000</td>
+          </tr>
+          <tr>
+            <td>Net paid</td>
+            <td>PKR 8,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="related-panel">
+    <div>
+      <h2>Keep student fee information accessible.</h2>
+      <p>
+        Students can review their own invoices and contact institute staff
+        through service requests.
+      </p>
+    </div>
+    <a class="related-link" href="/student-services"
+      >Student portal <span aria-hidden="true">↗</span></a
+    ><a class="related-link" href="/help"
+      >Finance and workspace help <span aria-hidden="true">↗</span></a
+    >
+  </section>
+</div>

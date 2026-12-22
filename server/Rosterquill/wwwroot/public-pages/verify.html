@@ -1,0 +1,125 @@
+<section class="content-page wrap">
+  {{BREADCRUMBS}}
+  <div class="single-grid">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> DOCUMENT VERIFICATION</p>
+      <h1>Check a<br /><em>transcript.</em></h1>
+      <p>
+        Paste a verification code from a published Rosterquill transcript to
+        confirm its authenticity and current validity.
+      </p>
+    </div>
+    <form id="verify-form" class="verify-form">
+      <label for="token">Transcript verification code</label
+      ><textarea
+        id="token"
+        name="token"
+        required
+        rows="5"
+        maxlength="16000"
+        placeholder="Paste the code printed on the transcript"
+      ></textarea
+      >
+      <div class="bot-trap" aria-hidden="true">
+        <label for="verify-website">Leave this field empty</label>
+        <input id="verify-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div id="verify-bot-challenge" class="bot-challenge" hidden></div>
+      <button class="button dark" type="submit">
+        Verify transcript <span aria-hidden="true">↗</span>
+      </button>
+      <div id="verify-result" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <section class="content-section">
+    <div class="content-heading">
+      <h2>How transcript verification works.</h2>
+      <p>
+        Rosterquill transcripts include a protected verification code connected
+        to the student's published grade information.
+      </p>
+    </div>
+    <ol class="workflow-list">
+      <li>
+        <h3>Find the code</h3>
+        <p>
+          Open the issued transcript and locate its verification code. Copy the
+          whole code, including every character.
+        </p>
+      </li>
+      <li>
+        <h3>Check the record</h3>
+        <p>
+          Paste the code into the form above and submit it. The service checks
+          the code against the corresponding academic record.
+        </p>
+      </li>
+      <li>
+        <h3>Review the response</h3>
+        <p>
+          A valid response confirms the limited document metadata. An invalid or
+          superseded code requires an updated transcript from the institute.
+        </p>
+      </li>
+    </ol>
+  </section>
+  <section class="content-section split-section">
+    <div>
+      <p class="eyebrow">VERIFICATION RESULTS</p>
+      <h2>What the response means.</h2>
+      <p>
+        Verification helps a recipient check whether a transcript code remains
+        valid for the currently published record.
+      </p>
+    </div>
+    <div class="detail-cards">
+      <article>
+        <h3>Valid record</h3>
+        <p>
+          The code identifies a current published transcript. The response
+          includes the student number, issue date and published assessment
+          count.
+        </p>
+      </article>
+      <article>
+        <h3>Invalid or superseded code</h3>
+        <p>
+          The code may be incomplete, incorrect, modified or associated with
+          academic results that were subsequently updated. Contact the issuing
+          institute for the current record.
+        </p>
+      </article>
+      <article>
+        <h3>Privacy</h3>
+        <p>
+          Verification provides limited document metadata. Use the code only for
+          the intended verification purpose and share it with appropriate
+          recipients.
+        </p>
+      </article>
+      <article>
+        <h3>Issuing a new transcript</h3>
+        <p>
+          Students and authorized staff can open the transcript area in the
+          workspace when published grades are available.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="related-panel">
+    <div>
+      <h2>Need assistance with a transcript?</h2>
+      <p>
+        Review assessment workflows or contact your institute for a current
+        document.
+      </p>
+    </div>
+    <a class="related-link" href="/assessments"
+      >Assessments and results <span aria-hidden="true">↗</span></a
+    ><a class="related-link" href="/help"
+      >Workspace guide <span aria-hidden="true">↗</span></a
+    >
+  </section>
+</section>
+<script src="/assets/bot-protection.js" defer></script>
+<script src="/assets/verify.js" defer></script>

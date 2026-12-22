@@ -1,0 +1,21 @@
+# Rosterquill
+
+> Rosterquill is an educational institute management application for admissions, academics, attendance, assessments, finance, and student services.
+
+Public information is available at https://rosterquill.ahmershah.dev/. Institute records require authenticated, role-scoped access. The project uses ASP.NET Core, Entity Framework Core, SQL Server, and Angular.
+
+## Public pages
+
+- [Home](https://rosterquill.ahmershah.dev/): Introduction to the institute workspace.
+- [Platform](https://rosterquill.ahmershah.dev/platform): Overview of the connected institute workflows.
+- [Admissions](https://rosterquill.ahmershah.dev/admissions): Applications, admission, student records and documents.
+- [Academics](https://rosterquill.ahmershah.dev/academics): Programs, courses, enrollments and schedules.
+- [Attendance](https://rosterquill.ahmershah.dev/attendance): Enrollment-based attendance and participation.
+- [Assessments](https://rosterquill.ahmershah.dev/assessments): Grade moderation, published results and transcript generation.
+- [Finance](https://rosterquill.ahmershah.dev/finance): Fee structures, invoices, sandbox payments and refunds.
+- [Student services](https://rosterquill.ahmershah.dev/student-services): Personal student records, notices and support requests.
+- [Security](https://rosterquill.ahmershah.dev/security): Role permissions, session security, document scanning and data integrity.
+- [Help](https://rosterquill.ahmershah.dev/help): Account and workspace guidance.
+- [Transcript verification](https://rosterquill.ahmershah.dev/verify): Verify a published transcript using its verification code.
+- [Privacy](https://rosterquill.ahmershah.dev/privacy): Account, institute data, and verification information.
+- [Complete public product reference](https://rosterquill.ahmershah.dev/llms-full.txt): Detailed public information.

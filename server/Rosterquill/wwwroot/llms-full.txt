@@ -1,0 +1,48 @@
+# Rosterquill
+
+Canonical website: https://rosterquill.ahmershah.dev/
+
+Rosterquill is an original educational institute management application built as an Aptech HDSE-I semester project. It brings academic and administrative workflows into a single role-scoped workspace. It is designed for institutes, registrars, faculty, students, finance teams, and auditors.
+
+## Admissions and institute setup
+
+Administrators organize departments, academic programs, cohorts and course catalogs. Admissions staff review applicants, accept or reject applications, admit accepted applicants into a batch, and manage student records. The application preserves student numbers, contact information, admission dates and enrollment standing. Authorized staff can upload static, unencrypted PDF documents up to 5 MB and 100 pages when the configured ClamAV scanning service is available. Corrupt files, embedded files, active actions and detected security signatures are rejected.
+
+## Academic management
+
+Courses include program, capacity, credits, faculty assignment and prerequisites. Enrollment workflows check active student status, program compatibility, prerequisite completion and capacity. Timetable sessions account for room, course and faculty conflicts. Faculty record attendance against enrollments; students can view their own academic records.
+
+## Assessments and results
+
+Faculty create assessments and enter marks. Faculty submit grades for administrator publication. Student accounts can view published results for their own enrollments. Authorized users can generate a transcript with a cryptographically protected verification code. Verification identifies whether the published results represented by the transcript are still current.
+
+## Finance
+
+Fee structures define program fees. Invoices capture amounts and discounts and track outstanding balances. Finance staff record sandbox payments and refunds with unique references; repeated matching references return the existing receipt. Rosterquill does not process real financial payments.
+
+## Student services and administration
+
+Institute notices support audiences and expiry. Students can submit service requests; authorized staff respond and resolve them. Administrators provision accounts and manage roles. Auditors can review permitted records and administrative audit events. Access to protected resources is enforced by the server.
+
+## Technology
+
+The application combines a publicly available, server-rendered 12-page website with an authenticated institute management web application. The frontend workspace uses Angular, TypeScript, responsive layouts, accessible forms, local typography and locally calculated password strength guidance. Light and dark themes share one persistent preference across the public website, sign-in and workspace. The backend uses ASP.NET Core and Entity Framework Core. SQL Server is the production database, and SQLite is available for portable local development. Authentication uses protected cookies, server-side session records and password hashing. Mutations are protected by antiforgery tokens, origin validation, input validation, authorization, concurrency checks and transactions. Production sign-in and transcript verification enforce configured Google reCAPTCHA v3 with v2 fallback and a server-validated honeypot. Request quotas, body limits and bounded concurrent processing help protect application capacity. The public site uses canonical metadata, JSON-LD structured data and crawl directives. Authenticated API responses are private and use no-store caching.
+
+## Public pages
+
+- https://rosterquill.ahmershah.dev/ — public homepage
+- https://rosterquill.ahmershah.dev/platform — connected platform overview and module navigation
+- https://rosterquill.ahmershah.dev/admissions — application review, student admission and records
+- https://rosterquill.ahmershah.dev/academics — departments, programs, courses, enrollment and scheduling
+- https://rosterquill.ahmershah.dev/attendance — attendance management and participation review
+- https://rosterquill.ahmershah.dev/assessments — assessments, grade moderation, results and transcripts
+- https://rosterquill.ahmershah.dev/finance — fee structures, invoices and recorded transactions
+- https://rosterquill.ahmershah.dev/student-services — student portal, requests and notices
+- https://rosterquill.ahmershah.dev/security — account permissions and security controls
+- https://rosterquill.ahmershah.dev/help — account and workspace guidance
+- https://rosterquill.ahmershah.dev/verify — transcript authenticity and validity check
+- https://rosterquill.ahmershah.dev/privacy — privacy information
+- https://rosterquill.ahmershah.dev/sitemap.xml — indexable page list
+- https://rosterquill.ahmershah.dev/robots.txt — crawl directives
+
+The workspace and API are protected application surfaces. Public documentation contains product descriptions and synthetic examples only. No private institute or student records are published in these files.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="robots" content="{{ROBOTS}}" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{TITLE}}" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:url" content="{{CANONICAL}}" />
+    <meta property="og:image" content="{{ORIGIN}}/assets/campus-solo.webp" />
+    <meta property="og:image:alt" content="A student studying at a laptop in a sunlit library" />
+    <meta property="og:site_name" content="Rosterquill" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{TITLE}}" />
+    <meta name="twitter:description" content="{{DESCRIPTION}}" />
+    <meta name="twitter:image" content="{{ORIGIN}}/assets/campus-solo.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/assets/theme.js"></script>
+    <link rel="stylesheet" href="/assets/public.css?v={{STYLE_VERSION}}" />
+    {{SCHEMA}}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Rosterquill home"
+        ><img src="/favicon.svg" alt="" width="40" height="40" /><span
+          >rosterquill<span class="brand-dot">.</span></span
+        ></a
+      >
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/platform" {{NAV_PLATFORM}}>Platform</a>
+        <a href="/security" {{NAV_SECURITY}}>Security</a>
+        <a href="/help" {{NAV_HELP}}>Help</a>
+        <a href="/verify" {{NAV_VERIFY}}>Verify transcript</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2"/></svg>
+        </button>
+        <a class="button dark header-sign-in" href="/workspace/sign-in">Sign in <span aria-hidden="true">↗</span></a>
+        <details class="mobile-menu">
+          <summary aria-label="Open navigation"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/platform" {{NAV_PLATFORM}}>Platform</a>
+            <a href="/admissions">Admissions</a>
+            <a href="/academics">Academics</a>
+            <a href="/attendance">Attendance</a>
+            <a href="/assessments">Assessments</a>
+            <a href="/finance">Finance</a>
+            <a href="/student-services">Student services</a>
+            <a href="/security" {{NAV_SECURITY}}>Security</a>
+            <a href="/help" {{NAV_HELP}}>Help</a>
+            <a href="/verify" {{NAV_VERIFY}}>Verify transcript</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">{{BODY}}</main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Rosterquill home"><img src="/favicon.svg" alt="" width="38" height="38" /><span>rosterquill<span class="brand-dot">.</span></span></a>
+          <p>One considered workspace for the people, records and operations of an academic institute.</p>
+        </div>
+        <nav aria-label="Platform links">
+          <h2>Platform</h2>
+          <a href="/platform">Platform overview</a><a href="/admissions">Admissions</a><a href="/academics">Academics</a><a href="/attendance">Attendance</a>
+        </nav>
+        <nav aria-label="Institute operations links">
+          <h2>Operations</h2>
+          <a href="/assessments">Assessments and results</a><a href="/finance">Finance</a><a href="/student-services">Student services</a><a href="/security">Security</a>
+        </nav>
+        <nav aria-label="Help and privacy links">
+          <h2>Resources</h2>
+          <a href="/help">Workspace guide</a><a href="/verify">Verify transcript</a><a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom"><span>© Rosterquill</span><span>Educational institute management</span></div>
+    </footer>
+  </body>
+</html>
