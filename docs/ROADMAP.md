@@ -1,39 +1,41 @@
 # Rosterquill — Aptech 3rd semester roadmap
 
-**Term:** HDSE-I. **Planned public date:** 2027-01-25. Each milestone tracks two scoped workstreams. The final milestone carries the planned date, and intermediate milestone dates depend on the campus project schedule and progress.
+**Term:** HDSE-I. **Academic target:** 2027-01-25. The project is demonstrated locally without public application hosting. Each milestone tracks two scoped workstreams, and intermediate dates depend on the campus project schedule and progress.
+
+Implementation evidence and the current disposition of every milestone are recorded in [the completion audit](COMPLETION.md).
 
 ## M1 - Academic eProject requirements, architecture and research
 
 - [ ] Review the assigned Aptech semester eProject brief and faculty rubric. Confirm requirements, original user journeys, roles and academic deliverables (SRS, DFD, UML/ERD, test matrix, demo and presentation). Research at least three relevant product design examples and use original design.
-- [ ] Establish pinned stack toolchain, modular architecture, API and data model, threat model, local fixtures, documentation and CI. Plan public date without changing private repo access. Stack: C#, ASP.NET Core MVC/Web API, Angular, TypeScript, Entity Framework Core, SQL Server.
+- [x] Establish pinned stack toolchain, modular architecture, API and data model, threat model, local fixtures, documentation and CI. Plan public date without changing private repo access. Stack: C#, ASP.NET Core MVC/Web API, Angular, TypeScript, Entity Framework Core, SQL Server.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
 ## M2 - Secure platform, data model and development foundation
 
 - [ ] Implement authentication/verified unique email and disposable-domain policy where accounts exist, password and MFA where appropriate, role/object-level access, secure session lifecycle, typed validation, migrations and seeds.
-- [ ] Initialize secure APIs and stack-specific access rules, CSRF/CSP for web surfaces, rate limits/throttling, audit trail, idempotency, safe uploads and quarantine, secure secrets, test harness and reproducible local development.
+- [x] Initialize secure APIs and stack-specific access rules, CSRF/CSP for web surfaces, rate limits/throttling, audit trail, idempotency, safe uploads and quarantine, secure secrets, test harness and reproducible local development.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
 ## M3 - Institute setup, admissions and student records
 
-- [ ] Departments, programs, batches, applicants and application review, student admission, enrollment status and secure document uploads.
-- [ ] Role-scoped student profiles, guardian/contact information, course allocation, enrollment confirmation and admission reports.
+- [x] Departments, programs, batches, applicants and application review, student admission, enrollment status and secure document uploads.
+- [x] Role-scoped student profiles, guardian/contact information, course allocation, enrollment confirmation and admission reports.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
 ## M4 - Academic management and attendance
 
-- [ ] Course catalogue, prerequisites, faculty assignments, timetable and classroom scheduling, enrollment capacity and conflicts.
+- [x] Course catalogue, prerequisites, faculty assignments, timetable and classroom scheduling, enrollment capacity and conflicts.
 - [ ] Attendance entry, leave and corrections, student portal, faculty and department views, attendance summaries.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
 ## M5 - Examinations, results and student services
 
-- [ ] Exam schedule, assessments, gradebook, moderated corrections, report card/transcript and signed document verification.
-- [ ] Student requests, feedback and communication, notices and staff workflows, audit and role permissions.
+- [x] Exam schedule, assessments, gradebook, moderated corrections, report card/transcript and signed document verification.
+- [x] Student requests, feedback and communication, notices and staff workflows, audit and role permissions.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
@@ -46,7 +48,7 @@
 
 ## M7 - .NET and SQL Server engineering
 
-- [ ] EF Core model/migrations, normalized SQL Server relations, constraints, indexes, parameterized queries, transactions and concurrency.
+- [x] EF Core model/migrations, normalized SQL Server relations, constraints, indexes, parameterized queries, transactions and concurrency.
 - [ ] Angular TypeScript typed forms, routing and role guards, API contracts, dependency injection, OOP and measured SQL/report performance.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
@@ -65,10 +67,10 @@
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
-## M10 - Aptech submission, final verification and planned publication
+## M10 - Aptech submission, final verification and local delivery
 
 - [ ] Complete institute-required SRS, DFD/ERD/UML, test reports, exact setup/demo guide, presentation deck and submission artifacts where specified. Re-run full CI, coverage, E2E/native, 5/10 users, security, backups and stress tests after fixes. Document measured results and final assessment date.
-- [ ] Finalize original logo, actual 2x2 or 3x3 screenshot grid with captions/alt text, accurate tech stack/architecture diagrams and README/wiki, public llms files and release notes. Planned public release: 2027-01-25. Keep repo private until the owner authorizes visibility change and verifies no personal student records, faculty material or secrets are exposed. Publish only original eligible content.
+- [ ] Finalize original logo, actual 2x2 or 3x3 screenshot grid with captions/alt text, accurate tech stack/architecture diagrams and README/wiki, llms files and release notes. The assessed application is delivered locally, including a private email inbox. Repository visibility remains private unless separately authorized by the owner.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 

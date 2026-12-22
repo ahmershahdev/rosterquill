@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-This private academic repository is in planning and development. Supported releases will be listed after academic completion.
+This private academic repository contains the Rosterquill local development application. Public hosting is outside the current semester project scope. Any future public release or repository visibility change requires separate owner approval.
 
 ## Reporting a vulnerability
 
